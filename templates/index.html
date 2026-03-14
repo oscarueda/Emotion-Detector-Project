@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emotion Detector</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            text-align: center;
+            padding: 50px;
+        }
+        .container {
+            background: white;
+            max-width: 600px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 12px rgba(0,0,0,0.1);
+        }
+        input {
+            width: 80%;
+            padding: 12px;
+            margin: 15px 0;
+        }
+        button {
+            padding: 12px 20px;
+            background: #0070f3;
+            border: none;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+            color: #222;
+        }
+    </style>
+    <script>
+        async function runEmotionAnalysis() {
+            const textToAnalyze = document.getElementById("textToAnalyze").value;
+            const response = await fetch(`/emotionDetector?textToAnalyze=${encodeURIComponent(textToAnalyze)}`);
+            const result = await response.text();
+            document.getElementById("result").innerHTML = result;
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Emotion Detector</h1>
+        <p>Enter text to detect the dominant emotion.</p>
+        <input type="text" id="textToAnalyze" placeholder="Enter text here">
+        <br>
+        <button onclick="runEmotionAnalysis()">Analyze Emotion</button>
+        <div id="result"></div>
+    </div>
+</body>
+</html>
