@@ -1,4 +1,4 @@
-# Emotion Detector Project
+# Final Project
 
 This project is a web-based Emotion Detection application built with Python and Flask.
 
